@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: agile-kepler-d0e039804f-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-13c4e0-coll-144f82648b4d4d768714344e9c073606/ # e.g. /infallible-naveen-... agile-kepler-d0e039804f/
+  scaleTargetRef:
+    name: agile-kepler-d0e039804f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: agile-kepler-d0e039804f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
